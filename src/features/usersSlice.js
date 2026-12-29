@@ -1,7 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-// Define a type for the slice state
-const initialState = [];
+const loadUsers = () => {
+  try {
+    const users = JSON.parse(localStorage.getItem('usersdata'));
+    return Array.isArray(users) ? users : [];
+  } catch {
+    return [];
+  }
+};
+
+const initialState = loadUsers();
 
 export const usersSlice = createSlice({
   name: 'usersdata',

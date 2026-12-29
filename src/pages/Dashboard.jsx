@@ -1,22 +1,31 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import './Dashboard.css';
 import { useSelector } from "react-redux";
 
-function Dashboard(props) {
+function Dashboard() {
     const navigate = useNavigate();
-    const location = useLocation();
     const usersArr = useSelector((state=>state.usersdata))
-    console.log("Data from login in dashboard: ",usersArr);
+    const email = localStorage.getItem('email');
+    const currentUser = usersArr.find((user) => user.email === email);
     
     const handleLogout = () =>{
         localStorage.removeItem('email');
         navigate('/signin');
     }
 
+    if (!currentUser) {
+        return (
+            <div>
+                <h2>No logged-in user found.</h2>
+                <button onClick={() => navigate('/login')}>Go to login</button>
+            </div>
+        );
+    }
+
     return (
         <div>
             <div className="dashboard-header">
-                <h1>Welcome {usersArr[0].username} 🖐 !!!</h1>
+                <h1>Welcome {currentUser.username} 🖐 !!!</h1>
                 <button id='logout-button' onClick={handleLogout}>Log out</button>
             </div>
             <h3>Products will be load soon..................</h3>
