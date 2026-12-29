@@ -10,3 +10,152 @@
     border-radius: 10px;
     padding: 10px;
 }
+
+.customer-catalog {
+    padding: 24px 32px 40px;
+}
+
+.catalog-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.catalog-heading p {
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.catalog-heading h2 {
+    margin: 4px 0 0;
+}
+
+.catalog-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #d7d7d7;
+    border-radius: 10px;
+    background: #f8f8f8;
+}
+
+.catalog-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: white;
+}
+
+.catalog-empty {
+    padding: 28px;
+    border: 1px dashed #aaa;
+    text-align: center;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.catalog-card {
+    overflow: hidden;
+    border: 1px solid #d7d7d7;
+    border-radius: 10px;
+    background: white;
+}
+
+.catalog-card img,
+.catalog-placeholder {
+    width: 100%;
+    height: 220px;
+}
+
+.catalog-card img {
+    object-fit: cover;
+}
+
+.catalog-placeholder {
+    display: grid;
+    place-items: center;
+    background: #ececec;
+    color: #666;
+}
+
+.catalog-card-body {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+}
+
+.catalog-card-body h3,
+.catalog-card-body p {
+    margin: 0;
+}
+
+.catalog-card-body strong {
+    color: #1f4e79;
+    font-size: 20px;
+}
+
+.catalog-category {
+    color: #666;
+    font-weight: 700;
+}
+
+.catalog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.catalog-actions button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 7px;
+    background: #1f4e79;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.catalog-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.catalog-actions .wishlist-active {
+    background: #b00020;
+}
+
+@media (max-width: 900px) {
+    .catalog-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .customer-catalog {
+        padding: 20px 16px 32px;
+    }
+
+    .catalog-controls {
+        grid-template-columns: 1fr;
+    }
+}
