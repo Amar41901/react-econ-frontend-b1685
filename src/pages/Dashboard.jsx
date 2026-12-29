@@ -4,6 +4,7 @@ import './Dashboard.css';
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../features/cartSlice";
 import { toggleWishlist } from "../features/wishlistSlice";
+import Pagination, { PAGE_SIZE } from "../components/Pagination";
 
 function Dashboard() {
     const navigate = useNavigate();
@@ -18,6 +19,7 @@ function Dashboard() {
     const [category, setCategory] = useState('all');
     const [maxPrice, setMaxPrice] = useState('');
     const [sortBy, setSortBy] = useState('newest');
+    const [currentPage, setCurrentPage] = useState(1);
 
     const categories = useMemo(
         () => [...new Set(products.map((product) => product.category).filter(Boolean))],
@@ -45,6 +47,21 @@ function Dashboard() {
             return new Date(second.createdAt || 0) - new Date(first.createdAt || 0);
         });
     }, [products, search, category, maxPrice, sortBy]);
+
+    const visibleTotalPages = Math.ceil(visibleProducts.length / PAGE_SIZE);
+    const safeCurrentPage = Math.min(
+        currentPage,
+        Math.max(visibleTotalPages, 1)
+    );
+    const paginatedProducts = visibleProducts.slice(
+        (safeCurrentPage - 1) * PAGE_SIZE,
+        safeCurrentPage * PAGE_SIZE
+    );
+
+    const resetPage = (setter) => (event) => {
+        setter(event.target.value);
+        setCurrentPage(1);
+    };
 
     const customerWishlist = email ? wishlist[email] ?? [] : [];
     const customerCart = email ? cart[email] ?? [] : [];
@@ -82,19 +99,19 @@ function Dashboard() {
 
                 <div className="catalog-controls">
                     <label>Search
-                        <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" />
+                        <input type="search" value={search} onChange={resetPage(setSearch)} placeholder="Search products" />
                     </label>
                     <label>Category
-                        <select value={category} onChange={(event) => setCategory(event.target.value)}>
+                        <select value={category} onChange={resetPage(setCategory)}>
                             <option value="all">All categories</option>
                             {categories.map((item) => <option key={item} value={item}>{item}</option>)}
                         </select>
                     </label>
                     <label>Maximum price
-                        <input type="number" min="0" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} />
+                        <input type="number" min="0" value={maxPrice} onChange={resetPage(setMaxPrice)} />
                     </label>
                     <label>Sort by
-                        <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                        <select value={sortBy} onChange={resetPage(setSortBy)}>
                             <option value="newest">Newest first</option>
                             <option value="oldest">Oldest first</option>
                             <option value="price-low">Price: low to high</option>
@@ -107,7 +124,7 @@ function Dashboard() {
                     <p className="catalog-empty">No products match your filters.</p>
                 ) : (
                     <div className="catalog-grid">
-                        {visibleProducts.map((product) => {
+                        {paginatedProducts.map((product) => {
                             const inWishlist = customerWishlist.some((item) => item.id === product.id);
                             const cartItem = customerCart.find((item) => item.id === product.id);
                             const selectedQuantity = cartItem?.quantity ?? 0;
@@ -147,6 +164,14 @@ function Dashboard() {
                         })}
                     </div>
                 )}
+                <Pagination
+                    currentPage={safeCurrentPage}
+                    totalItems={visibleProducts.length}
+                    onPageChange={(page) => {
+                        setCurrentPage(page);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                />
             </section>
         </div>
     );

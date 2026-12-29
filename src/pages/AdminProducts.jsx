@@ -6,6 +6,7 @@ import {
   deleteProduct,
 } from '../features/productsSlice';
 import './AdminProducts.css';
+import Pagination, { PAGE_SIZE } from '../components/Pagination';
 
 const emptyProduct = {
   name: '',
@@ -23,6 +24,14 @@ function AdminProducts() {
   const [editingId, setEditingId] = useState(null);
   const [errors, setErrors] = useState({});
   const [showForm, setShowForm] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(products.length / PAGE_SIZE);
+  const safeCurrentPage = Math.min(currentPage, Math.max(totalPages, 1));
+  const paginatedProducts = products.slice(
+    (safeCurrentPage - 1) * PAGE_SIZE,
+    safeCurrentPage * PAGE_SIZE
+  );
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -75,6 +84,7 @@ function AdminProducts() {
 
     resetForm();
     setShowForm(false);
+    setCurrentPage(1);
   };
 
   const handleEdit = (product) => {
@@ -184,7 +194,7 @@ function AdminProducts() {
         {products.length === 0 ? (
           <p className="empty-products">No products created yet.</p>
         ) : (
-          products.map((product) => (
+          paginatedProducts.map((product) => (
             <article className="product-row" key={product.id}>
               {product.imageUrl ? (
                 <img src={product.imageUrl} alt={product.name} />
@@ -212,6 +222,11 @@ function AdminProducts() {
           ))
         )}
       </section>
+      <Pagination
+        currentPage={safeCurrentPage}
+        totalItems={products.length}
+        onPageChange={setCurrentPage}
+      />
     </main>
   );
 }
