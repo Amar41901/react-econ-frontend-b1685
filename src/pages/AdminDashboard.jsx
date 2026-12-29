@@ -34,6 +34,7 @@ function AdminDashboard() {
         <article>
           <h2>Users</h2>
           <p>View registered users and manage accounts.</p>
+          <Link className="admin-card-link" to="/admin/users">Manage users</Link>
         </article>
         <article>
           <h2>Orders</h2>

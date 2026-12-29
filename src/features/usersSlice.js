@@ -49,13 +49,29 @@ export const usersSlice = createSlice({
     addUser: (state, action) => {
       state.push(action.payload)
     },
-    removeUser:(state, action) => {
-      state.shift(action.payload)
+    updateUser: (state, action) => {
+      const index = state.findIndex(
+        (user) => user.email.toLowerCase() === action.payload.originalEmail.toLowerCase()
+      );
+
+      if (index !== -1) {
+        state[index] = {
+          ...state[index],
+          username: action.payload.username,
+          email: action.payload.email,
+          password: action.payload.password,
+        };
+      }
+    },
+    removeUser: (state, action) => {
+      return state.filter(
+        (user) => user.email.toLowerCase() !== action.payload.toLowerCase()
+      );
     },
   }
 })
 
 // Action creators are generated for each case reducer function
-export const { addUser, removeUser } = usersSlice.actions
+export const { addUser, updateUser, removeUser } = usersSlice.actions
 
 export default usersSlice.reducer;
