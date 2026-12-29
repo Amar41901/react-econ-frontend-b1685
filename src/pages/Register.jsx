@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {addUser, removeUser} from '../features/usersSlice';
-import { useSelector, useDispatch } from "react-redux";
+import { addUser } from '../features/usersSlice';
+import { useDispatch, useSelector } from "react-redux";
 
 const Register = () => {
   const [formData, setFormData] = useState({
     username: "",
     email: "",
     password: "",
-    role: "customer",
   });
   const dispatch = useDispatch();
+  const users = useSelector((state) => state.usersdata);
 
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
@@ -46,6 +46,12 @@ const Register = () => {
       !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
     ) {
       newErrors.email = "Invalid email address";
+    } else if (
+      users.some(
+        (user) => user.email.toLowerCase() === formData.email.toLowerCase()
+      )
+    ) {
+      newErrors.email = "An account already exists with this email";
     }
 
     // Password
@@ -73,7 +79,10 @@ const Register = () => {
     localStorage.setItem("email", formData.email);
 
     //update the logic with redux state
-    dispatch(addUser(formData));
+    dispatch(addUser({
+      ...formData,
+      role: "customer",
+    }));
     // console.log("Users data: ", users);
     alert("Registration Successful!");
 
@@ -83,7 +92,6 @@ const Register = () => {
       username: "",
       email: "",
       password: "",
-      role: "customer",
     });
 
     setErrors({});
@@ -176,24 +184,6 @@ const Register = () => {
                       {errors.password}
                     </div>
                   )}
-                </div>
-
-                {/* Role */}
-
-                <div className="mb-4">
-                  <label className="form-label">
-                    Register As
-                  </label>
-
-                  <select
-                    name="role"
-                    className="form-select"
-                    value={formData.role}
-                    onChange={handleChange}
-                  >
-                    <option value="customer">Customer</option>
-                    <option value="admin">Admin</option>
-                  </select>
                 </div>
 
                 {/* Submit Button */}
