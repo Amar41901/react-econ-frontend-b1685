@@ -53,6 +53,9 @@ export const cartSlice = createSlice({
         state[owner] = state[owner].filter((item) => item.id !== productId);
       }
     },
+    clearCart: (state, action) => {
+      delete state[action.payload.owner];
+    },
   },
 });
 
@@ -61,6 +64,7 @@ export const {
   incrementCartItem,
   decrementCartItem,
   removeFromCart,
+  clearCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

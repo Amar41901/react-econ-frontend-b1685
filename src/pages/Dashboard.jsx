@@ -11,6 +11,7 @@ function Dashboard() {
     const usersArr = useSelector((state=>state.usersdata))
     const products = useSelector((state) => state.products);
     const wishlist = useSelector((state) => state.wishlist);
+    const cart = useSelector((state) => state.cart);
     const email = localStorage.getItem('email');
     const currentUser = usersArr.find((user) => user.email === email);
     const [search, setSearch] = useState('');
@@ -46,6 +47,7 @@ function Dashboard() {
     }, [products, search, category, maxPrice, sortBy]);
 
     const customerWishlist = email ? wishlist[email] ?? [] : [];
+    const customerCart = email ? cart[email] ?? [] : [];
     
     const handleLogout = () =>{
         localStorage.removeItem('email');
@@ -107,6 +109,8 @@ function Dashboard() {
                     <div className="catalog-grid">
                         {visibleProducts.map((product) => {
                             const inWishlist = customerWishlist.some((item) => item.id === product.id);
+                            const cartItem = customerCart.find((item) => item.id === product.id);
+                            const selectedQuantity = cartItem?.quantity ?? 0;
                             const outOfStock = Number(product.stock) <= 0;
                             return (
                                 <article className="catalog-card" key={product.id}>
@@ -125,7 +129,9 @@ function Dashboard() {
                                                 disabled={outOfStock}
                                                 onClick={() => dispatch(addToCart({ owner: email, product }))}
                                             >
-                                                Add to cart
+                                                {selectedQuantity > 0
+                                                    ? `Add to cart (${selectedQuantity} selected)`
+                                                    : 'Add to cart'}
                                             </button>
                                             <button
                                                 type="button"
