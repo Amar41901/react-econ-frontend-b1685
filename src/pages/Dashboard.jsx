@@ -67,12 +67,6 @@ function Dashboard() {
     const customerWishlist = email ? wishlist[email] ?? [] : [];
     const customerCart = email ? cart[email] ?? [] : [];
     
-    const handleLogout = () =>{
-        localStorage.removeItem('email');
-        localStorage.removeItem('currentUserRole');
-        navigate('/login');
-    }
-
     if (!currentUser) {
         return (
             <div>
@@ -90,7 +84,6 @@ function Dashboard() {
         <div>
             <div className="dashboard-header">
                 <h1>Welcome {currentUser.username} 🖐 !!!</h1>
-                <button id='logout-button' onClick={handleLogout}>Log out</button>
             </div>
 
             <section className="customer-catalog">
