@@ -1,0 +1,188 @@
+.admin-users {
+  min-height: 320px;
+  padding: 32px;
+}
+
+.admin-users-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-users-header p,
+.admin-users-header h1 {
+  margin: 0;
+}
+
+.admin-users-header p {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.add-user-button,
+.save-user-button,
+.user-actions button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.add-user-button,
+.save-user-button {
+  background: #1f4e79;
+  color: white;
+}
+
+.user-form {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
+
+.user-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.user-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.user-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 13px;
+}
+
+.save-user-button {
+  margin-top: 16px;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.empty-users {
+  padding: 28px;
+  border: 1px dashed #aaa;
+  text-align: center;
+}
+
+.user-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+}
+
+.user-avatar {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 999px;
+  background: #e5edf5;
+  color: #1f4e79;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.user-details {
+  display: grid;
+  gap: 4px;
+}
+
+.user-details h2,
+.user-details p {
+  margin: 0;
+}
+
+.role-badge {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.role-admin {
+  background: #fde2e2;
+  color: #9e1b32;
+}
+
+.role-customer {
+  background: #ddeaf7;
+  color: #1f4e79;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-actions button {
+  background: #e8e8e8;
+}
+
+.user-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.user-actions .delete-user-button {
+  background: #b00020;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .admin-users {
+    padding: 20px 16px;
+  }
+
+  .admin-users-header {
+    align-items: flex-start;
+  }
+
+  .user-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .user-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .user-actions {
+    grid-column: 1 / -1;
+  }
+}
