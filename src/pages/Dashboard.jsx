@@ -10,7 +10,8 @@ function Dashboard() {
     
     const handleLogout = () =>{
         localStorage.removeItem('email');
-        navigate('/signin');
+        localStorage.removeItem('currentUserRole');
+        navigate('/login');
     }
 
     if (!currentUser) {

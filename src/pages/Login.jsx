@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -9,26 +9,10 @@ const Login = () => {
         email: "",
         password: "",
     });
-    const [RegisteredUsers, setRegisteredUsers] = useState(null);
-
     const [errors, setErrors] = useState({});
     const [loginError, setLoginError] = useState("");
 
     const userInLogin = useSelector((state)=>state.usersdata);
-    console.log("Users data in login file: ", userInLogin)
-
-    // Load Registered Users
-    useEffect(() => {
-        const email = localStorage.getItem("email");
-
-        // If no registered users exist, redirect to registration page
-        if (!email) {
-            alert("No registered user found. Please register first.");
-            navigate("/signin");
-        }
-        // console.log("before setting value: ", token)
-        setRegisteredUsers(email);
-    }, [navigate]);
 
     // Handle Input Change
     const handleChange = (e) => {
@@ -68,28 +52,16 @@ const Login = () => {
 
         const user = userInLogin.find(
             (u) =>
-                u.email === formData.email &&
+                u.email.toLowerCase() === formData.email.trim().toLowerCase() &&
                 u.password === formData.password
         );
-        console.log("User in submit of login: ", user)
         if (!user) {
             setLoginError("Invalid Email or Password");
             return;
         }
 
-        // Fake Token
-        // const token = btoa(
-        //     JSON.stringify({
-        //         id: user.id,
-        //         username: user.username,
-        //         email: user.email,
-        //         role: user.role,
-        //         exp: Date.now() + 86400000,
-        //     })
-        // );
-
-        // localStorage.setItem("token", token);
-        // localStorage.setItem("currentUser", JSON.stringify(user));
+        localStorage.setItem("email", user.email);
+        localStorage.setItem("currentUserRole", user.role);
 
         alert("Login Successful");
         navigate('/');
