@@ -1,0 +1,41 @@
+.admin-dashboard {
+  min-height: 320px;
+  padding: 32px;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-dashboard-header p {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-dashboard-header button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #cd1a1a;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.admin-dashboard-cards article {
+  min-height: 120px;
+  padding: 20px;
+  border: 1px solid #d7d7d7;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
