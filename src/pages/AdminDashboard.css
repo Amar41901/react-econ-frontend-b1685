@@ -28,18 +28,6 @@
   font-size: clamp(32px, 5vw, 48px);
 }
 
-.admin-dashboard-header button {
-  min-width: 96px;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 16px;
-  background: linear-gradient(135deg, #d43a4c, #9e1b32);
-  color: white;
-  font-weight: 800;
-  box-shadow: 0 10px 22px rgba(158, 27, 50, 0.16);
-  cursor: pointer;
-}
-
 .admin-dashboard-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

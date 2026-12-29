@@ -1,19 +1,11 @@
-import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import './AdminDashboard.css';
 
 function AdminDashboard() {
-  const navigate = useNavigate();
   const users = useSelector((state) => state.usersdata);
   const email = localStorage.getItem('email');
   const admin = users.find((user) => user.email === email);
-
-  const handleLogout = () => {
-    localStorage.removeItem('email');
-    localStorage.removeItem('currentUserRole');
-    navigate('/login');
-  };
 
   return (
     <main className="admin-dashboard">
@@ -22,7 +14,6 @@ function AdminDashboard() {
           <p>Administration</p>
           <h1>Welcome, {admin?.username ?? 'Admin'}</h1>
         </div>
-        <button type="button" onClick={handleLogout}>Log out</button>
       </div>
 
       <section className="admin-dashboard-cards" aria-label="Admin management sections">
