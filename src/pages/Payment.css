@@ -1,23 +1,28 @@
 .payment-page {
   min-height: 420px;
-  padding: 32px;
+  display: grid;
+  place-items: center;
+  padding: 42px 32px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(40, 120, 185, 0.07), transparent 28rem);
 }
 
 .payment-container {
+  width: 100%;
+  max-width: 920px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 24px;
-  max-width: 900px;
-  margin: 0 auto;
+  gap: 22px;
 }
 
 .payment-form,
 .payment-summary,
 .payment-success-card,
 .payment-empty {
-  border: 1px solid #d7d7d7;
-  border-radius: 10px;
-  background: #f8f8f8;
+  border: 1px solid #e1e7ef;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 36px rgba(23, 32, 51, 0.10);
 }
 
 .payment-form {
@@ -31,23 +36,41 @@
   margin: 0;
 }
 
+.payment-form p {
+  color: #2878b9;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.payment-form h1 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 .payment-form > label,
 .payment-form-row label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-weight: 700;
+  gap: 7px;
+  color: #3d4a61;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .payment-form input {
-  box-sizing: border-box;
   width: 100%;
   min-height: 44px;
-  padding: 10px;
-  border: 1px solid #bbb;
-  border-radius: 6px;
-  background: white;
+  border: 1px solid #dbe3ed;
+  border-radius: 9px;
+  background: #fbfcfe;
+  padding: 10px 12px;
   font: inherit;
+}
+
+.payment-form input:focus {
+  border-color: #2878b9;
+  box-shadow: 0 0 0 4px rgba(40, 120, 185, 0.10);
 }
 
 .payment-form-row {
@@ -58,23 +81,29 @@
 
 .payment-error {
   color: #b00020;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .payment-form button,
 .payment-success-card button {
-  min-height: 44px;
+  min-height: 46px;
   border: 0;
-  border-radius: 8px;
-  background: #1f4e79;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2878b9, #1f4e79);
   color: white;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(31, 78, 121, 0.18);
   cursor: pointer;
 }
 
 .payment-summary {
   height: fit-content;
-  padding: 20px;
+  padding: 22px;
+}
+
+.payment-summary h2 {
+  margin-top: 0;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .payment-summary-row,
@@ -86,34 +115,29 @@
 }
 
 .payment-summary-total {
-  padding-top: 12px;
-  border-top: 1px solid #ccc;
-  font-size: 20px;
-}
-
-.payment-success,
-.payment-empty {
-  display: grid;
-  place-items: center;
-  text-align: center;
+  padding-top: 14px;
+  border-top: 1px solid #dfe6ef;
+  font-size: 21px;
 }
 
 .payment-success-card,
 .payment-empty {
   max-width: 420px;
-  padding: 32px;
+  padding: 36px;
+  text-align: center;
 }
 
 .payment-success-card span {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   margin: 0 auto 16px;
   place-items: center;
   border-radius: 999px;
-  background: #198754;
+  background: linear-gradient(135deg, #39a872, #198754);
   color: white;
-  font-size: 32px;
+  font-size: 34px;
+  box-shadow: 0 12px 24px rgba(25, 135, 84, 0.22);
 }
 
 .payment-success-card h1,
@@ -134,7 +158,7 @@
 
 @media (max-width: 560px) {
   .payment-page {
-    padding: 20px 16px;
+    padding: 24px 16px;
   }
 
   .payment-form-row {
