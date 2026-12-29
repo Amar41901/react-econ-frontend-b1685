@@ -1,15 +1,46 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+const USERS_STORAGE_KEY = 'usersdata';
+const ADMIN_SEED_STORAGE_KEY = 'adminSeeded';
+const ADMIN_USER = {
+  username: 'Admin',
+  email: 'admin@gmail.com',
+  password: 'Admin123',
+  role: 'admin',
+};
+
 const loadUsers = () => {
   try {
-    const users = JSON.parse(localStorage.getItem('usersdata'));
+    const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY));
     return Array.isArray(users) ? users : [];
   } catch {
     return [];
   }
 };
 
-const initialState = loadUsers();
+const seedAdminOnce = (users) => {
+  try {
+    if (localStorage.getItem(ADMIN_SEED_STORAGE_KEY) === 'true') {
+      return users;
+    }
+
+    const hasAdmin = users.some(
+      (user) =>
+        typeof user.email === 'string'
+        && user.email.toLowerCase() === ADMIN_USER.email.toLowerCase()
+    );
+    const seededUsers = hasAdmin ? users : [ADMIN_USER, ...users];
+
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(seededUsers));
+    localStorage.setItem(ADMIN_SEED_STORAGE_KEY, 'true');
+
+    return seededUsers;
+  } catch {
+    return users;
+  }
+};
+
+const initialState = seedAdminOnce(loadUsers());
 
 export const usersSlice = createSlice({
   name: 'usersdata',
