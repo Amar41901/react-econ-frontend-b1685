@@ -54,8 +54,22 @@ function App() {
       <Routes>
         <Route path='/' element={<Dashboard/>}/>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/carts' element={<AddToCart/>}/>
-        <Route path='/payment' element={<Payment/>}/>
+        <Route
+          path='/carts'
+          element={
+            <CustomerRoute>
+              <AddToCart/>
+            </CustomerRoute>
+          }
+        />
+        <Route
+          path='/payment'
+          element={
+            <CustomerRoute>
+              <Payment/>
+            </CustomerRoute>
+          }
+        />
         <Route
           path='/wishlist'
           element={

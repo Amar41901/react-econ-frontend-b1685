@@ -11,10 +11,12 @@ function Navbar() {
     const cartCount = items.reduce((count, item) => count + item.quantity, 0);
     const wishlistItems = email ? wishlist[email] ?? [] : [];
     const isCustomer = role === 'customer';
+    const isAdmin = role === 'admin';
+    const dashboardPath = isAdmin ? '/admin/dashboard' : '/';
 
     return (
         <nav>
-            <Link to='/'>Dashboard</Link>
+            <Link to={dashboardPath}>Dashboard</Link>
             {isCustomer ? (
                 <>
                     <Link className="cart-nav-link" to='/wishlist'>
