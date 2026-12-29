@@ -10,6 +10,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import UsersJson from './pages/UsersJson';
 import AdminProducts from './pages/AdminProducts';
 import Payment from './pages/Payment';
+import Wishlist from './pages/Wishlist';
 
 function AdminRoute({ children }) {
   const users = useSelector((state) => state.usersdata);
@@ -28,6 +29,23 @@ function AdminRoute({ children }) {
   return children;
 }
 
+function CustomerRoute({ children }) {
+  const users = useSelector((state) => state.usersdata);
+  const email = localStorage.getItem('email');
+  const role = localStorage.getItem('currentUserRole');
+  const currentUser = users.find((user) => user.email === email);
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (role !== 'customer' || currentUser.role !== 'customer') {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
 function App() {
   return (
     <>
@@ -37,6 +55,14 @@ function App() {
         <Route path='/login' element={<Login/>}/>
         <Route path='/carts' element={<AddToCart/>}/>
         <Route path='/payment' element={<Payment/>}/>
+        <Route
+          path='/wishlist'
+          element={
+            <CustomerRoute>
+              <Wishlist/>
+            </CustomerRoute>
+          }
+        />
         <Route path='/signin' element={<Register/>}/>
         <Route path='/users' element={<UsersJson/>}/>
         <Route
