@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
     incrementCartItem,
     decrementCartItem,
@@ -10,6 +10,7 @@ import './AddToCart.css';
 
 function AddToCart() {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const cart = useSelector((state) => state.cart);
     const email = localStorage.getItem('email');
     const items = useMemo(
@@ -30,7 +31,12 @@ function AddToCart() {
     };
 
     const handlePayment = () => {
-        window.alert(`Payment demo: ₹${total.toFixed(2)} is ready for checkout.`);
+        navigate('/payment', {
+            state: {
+                items,
+                total,
+            },
+        });
     };
 
     return (

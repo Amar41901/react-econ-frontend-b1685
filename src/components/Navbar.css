@@ -11,3 +11,21 @@ nav a{
     font-weight: bold;
     color: white;
 }
+
+.cart-nav-link {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -18px;
+    right: -24px;
+    display: grid;
+    min-width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 999px;
+    background: #cd1a1a;
+    color: white;
+    font-size: 14px;
+}

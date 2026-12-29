@@ -9,6 +9,7 @@ import Dashboard from './pages/Dashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import UsersJson from './pages/UsersJson';
 import AdminProducts from './pages/AdminProducts';
+import Payment from './pages/Payment';
 
 function AdminRoute({ children }) {
   const users = useSelector((state) => state.usersdata);
@@ -35,7 +36,7 @@ function App() {
         <Route path='/' element={<Dashboard/>}/>
         <Route path='/login' element={<Login/>}/>
         <Route path='/carts' element={<AddToCart/>}/>
-        {/* <Route path='/payment' element={<Dashboard/>}/> */}
+        <Route path='/payment' element={<Payment/>}/>
         <Route path='/signin' element={<Register/>}/>
         <Route path='/users' element={<UsersJson/>}/>
         <Route
