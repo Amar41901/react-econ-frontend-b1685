@@ -1,0 +1,12 @@
+.dashboard-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-header #logout-button{
+    background-color: rgb(205, 26, 26);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+}

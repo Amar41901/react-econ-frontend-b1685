@@ -1,0 +1,25 @@
+.header-div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: gray;
+}
+
+.header-div img{
+    
+}
+
+.header-div #profile-image{
+    height: 50px;
+    width: 70px;
+}
+
+.header-div .profile-section{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    border: 5px solid black;
+    padding: 10px;
+    color: white;
+}

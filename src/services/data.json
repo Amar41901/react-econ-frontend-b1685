@@ -1,0 +1,20 @@
+[
+    {
+        "username":"Amar123",
+        "email":"amar@gmail.com",
+        "password":"Amar123",
+        "role":"customer"
+    },
+    {
+        "username":"Admin123",
+        "email":"admin@gmail.com",
+        "password":"Admin123",
+        "role":"admin"
+    },
+    {
+        "username":"Pooja123",
+        "email":"pooja@gmail.com",
+        "password":"Pooja123",
+        "role":"customer"
+    }
+]
