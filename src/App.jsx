@@ -1,16 +1,33 @@
-import React from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import {Routes, Route} from 'react-router-dom';
+import {Routes, Route, Navigate} from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import Login from './pages/Login';
 import AddToCart from './pages/AddToCart';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-import UsersJson from './pages/usersJson';
-import {store} from './app/store';
-import {Provider} from 'react-redux';
+import AdminDashboard from './pages/AdminDashboard';
+import UsersJson from './pages/UsersJson';
+import AdminProducts from './pages/AdminProducts';
 
-function App(props) {
+function AdminRoute({ children }) {
+  const users = useSelector((state) => state.usersdata);
+  const email = localStorage.getItem('email');
+  const role = localStorage.getItem('currentUserRole');
+  const currentUser = users.find((user) => user.email === email);
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (role !== 'admin' || currentUser.role !== 'admin') {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+function App() {
   return (
     <>
       <Header/>
@@ -21,6 +38,22 @@ function App(props) {
         {/* <Route path='/payment' element={<Dashboard/>}/> */}
         <Route path='/signin' element={<Register/>}/>
         <Route path='/users' element={<UsersJson/>}/>
+        <Route
+          path='/admin/dashboard'
+          element={
+            <AdminRoute>
+              <AdminDashboard/>
+            </AdminRoute>
+          }
+        />
+        <Route
+          path='/admin/products'
+          element={
+            <AdminRoute>
+              <AdminProducts/>
+            </AdminRoute>
+          }
+        />
       </Routes>
       <Footer/>
     </>
