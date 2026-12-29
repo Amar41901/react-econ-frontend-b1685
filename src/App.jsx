@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import UsersJson from './pages/UsersJson';
+import AdminProducts from './pages/AdminProducts';
 
 function AdminRoute({ children }) {
   const users = useSelector((state) => state.usersdata);
@@ -42,6 +43,14 @@ function App() {
           element={
             <AdminRoute>
               <AdminDashboard/>
+            </AdminRoute>
+          }
+        />
+        <Route
+          path='/admin/products'
+          element={
+            <AdminRoute>
+              <AdminProducts/>
             </AdminRoute>
           }
         />

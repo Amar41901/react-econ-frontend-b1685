@@ -39,3 +39,10 @@
   border-radius: 10px;
   background: #f8f8f8;
 }
+
+.admin-card-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1f4e79;
+  font-weight: 700;
+}

@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import './AdminDashboard.css';
 
@@ -28,6 +29,7 @@ function AdminDashboard() {
         <article>
           <h2>Products</h2>
           <p>Add, update, or remove products.</p>
+          <Link className="admin-card-link" to="/admin/products">Manage products</Link>
         </article>
         <article>
           <h2>Users</h2>
