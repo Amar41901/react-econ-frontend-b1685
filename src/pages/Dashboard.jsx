@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import './Dashboard.css';
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../features/cartSlice";
@@ -14,6 +14,7 @@ function Dashboard() {
     const wishlist = useSelector((state) => state.wishlist);
     const cart = useSelector((state) => state.cart);
     const email = localStorage.getItem('email');
+    const role = localStorage.getItem('currentUserRole');
     const currentUser = usersArr.find((user) => user.email === email);
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState('all');
@@ -79,6 +80,10 @@ function Dashboard() {
                 <button onClick={() => navigate('/login')}>Go to login</button>
             </div>
         );
+    }
+
+    if (role === 'admin' || currentUser.role === 'admin') {
+        return <Navigate to="/admin/dashboard" replace />;
     }
 
     return (
